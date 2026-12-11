@@ -2110,6 +2110,7 @@ textarea {
 .footer-areas {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 6px 14px;
   margin-top: 34px;
   font-size: 0.9rem;
@@ -2120,6 +2121,17 @@ textarea {
 }
 .footer-areas a:hover {
   color: var(--red);
+}
+/* Touch screens: give each town link a full-size tap area */
+@media (max-width: 1040px) {
+  .footer-areas {
+    gap: 0 16px;
+  }
+  .footer-areas a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 .copyright {
   margin-top: 24px;
@@ -3640,17 +3652,38 @@ body .section.cta-band .actions {
   background: var(--white);
 }
 
+@media (max-width: 1040px) {
+/* Phones and tablets: a round icon button, so it doesn't sit on top of text.
+   The label stays in the button for screen readers. */
+  .site-chat-launcher {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    min-height: 56px;
+    padding: 0;
+    gap: 0;
+  }
+
+  .site-chat-launcher span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .site-chat-launcher svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
 @media (max-width: 700px) {
   .site-chat-widget {
     right: 12px;
     bottom: max(14px, env(safe-area-inset-bottom));
     max-width: calc(100vw - 24px);
-  }
-
-  .site-chat-launcher {
-    min-height: 54px;
-    padding: 13px 20px;
-    font-size: 0.96rem;
   }
 
   .site-chat-panel {
