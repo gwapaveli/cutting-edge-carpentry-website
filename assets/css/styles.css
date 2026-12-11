@@ -4107,3 +4107,111 @@ body .section.cta-band .actions {
     height: 46px;
   }
 }
+
+/* Latest project showcase (home page) */
+.latest-project-section {
+  background: var(--white);
+  border-top: 1px solid var(--line);
+}
+.latest-project-head .eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.latest-project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border: 1px solid var(--red-line);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--red-dark);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+.latest-project-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.latest-project-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr;
+  gap: 18px;
+}
+.latest-project-photo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 3 / 4.15;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--cream-2);
+  box-shadow: var(--shadow);
+}
+.latest-project-photo.is-wide {
+  aspect-ratio: auto;
+}
+.latest-project-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.latest-project-photo.is-wide img {
+  object-position: center 60%;
+}
+.latest-project-photo figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 44px 18px 16px;
+  background: linear-gradient(to top, rgba(17, 17, 17, 0.78), rgba(17, 17, 17, 0));
+  color: var(--white);
+  font-size: 0.98rem;
+  font-weight: 900;
+  line-height: 1.25;
+}
+.latest-project-actions {
+  gap: 14px 34px;
+}
+@media (max-width: 1040px) {
+  .latest-project-head {
+    gap: 16px;
+  }
+  .latest-project-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .latest-project-photo.is-wide {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+  }
+  .latest-project-photo.is-wide img {
+    object-position: center 30%;
+  }
+}
+@media (max-width: 700px) {
+  .latest-project-grid {
+    gap: 12px;
+  }
+  .latest-project-photo {
+    aspect-ratio: 3 / 4;
+  }
+  .latest-project-photo.is-wide {
+    aspect-ratio: 4 / 3;
+  }
+  .latest-project-photo figcaption {
+    padding: 34px 12px 11px;
+    font-size: 0.86rem;
+  }
+  .latest-project-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+}
